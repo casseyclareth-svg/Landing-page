@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Product Name</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Arial,sans-serif;color:#222;line-height:1.6}
+section{padding:48px 20px;text-align:center;max-width:700px;margin:auto}
+.hero{background:#4f46e5;color:#fff;max-width:none}
+.hero h1{font-size:2rem;margin-bottom:12px}
+.btn{background:#22c55e;color:#fff;border:0;padding:14px 28px;
+font-size:1rem;border-radius:8px;cursor:pointer;margin-top:16px}
+.card{background:#f4f4f8;padding:16px;border-radius:8px;margin:12px 0}
+input{padding:12px;width:100%;max-width:300px;border:1px solid #ccc;border-radius:8px}
+footer{background:#222;color:#aaa;padding:20px;text-align:center;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <h1>Your Big Promise Goes Here</h1>
+  <p>One clear sentence on how you solve their problem.</p>
+  <button class="btn" onclick="document.getElementById('buy').scrollIntoView()">Get Started</button>
+</section>
+
+<section>
+  <h2>Why choose us</h2>
+  <div class="card">Benefit one</div>
+  <div class="card">Benefit two</div>
+  <div class="card">Benefit three</div>
+</section>
+
+<section>
+  <h2>What customers say</h2>
+  <div class="card">"Great service!" - Customer name</div>
+</section>
+
+<section id="buy">
+  <h2>Only ₦5,000</h2>
+  <p>Enter your email to pay securely.</p><br>
+  <input type="email" id="email" placeholder="you@email.com">
+  <br><button class="btn" onclick="payNow()">Pay Now</button>
+</section>
+
+<footer>© 2026 Your Business. Contact: your@email.com</footer>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+function payNow(){
+  var email=document.getElementById('email').value;
+  if(!email){alert('Please enter your email');return;}
+  PaystackPop.setup({
+    key:'pk_test_5f477366b03f92d245ddf71068c55f0b9964881a',
+    email:email,
+    amount:500000,
+    currency:'NGN',
+    callback:function(r){alert('Payment done! Ref: '+r.reference);},
+    onClose:function(){alert('Payment cancelled');}
+  }).openIframe();
+}
+</script>
+</body>
+  </html>
